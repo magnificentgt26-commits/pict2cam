@@ -8,8 +8,8 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
-      - run: chmod +x gradlew && ./gradlew assembleDebug
+          java-version: '11'
+      - run: sed -i 's/-XX:MaxPermSize=512m//g' gradle.properties && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: clean-camera-apk
